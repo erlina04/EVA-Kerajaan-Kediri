@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerajaan Kediri - Warisan Hindu-Buddha Jawa Timur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-brown: #3E2723;
+            --cream: #FFF8E7;
+            --terracotta: #C1654A;
+            --dark-green: #2C4A2F;
+            --stone: #8B7355;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F5E6D3 100%);
+            color: var(--deep-brown);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(212, 175, 55, 0.02) 100px, rgba(212, 175, 55, 0.02) 200px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            border-bottom: 3px solid var(--primary-gold);
+            margin-bottom: 60px;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header::after {
+            content: '⚜';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: var(--primary-gold);
+            background: var(--cream);
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 rgba(212, 175, 55, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--stone);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .period {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--cream);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Introduction */
+        .intro {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 248, 231, 0.9));
+            padding: 50px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(62, 39, 35, 0.1);
+            border-left: 5px solid var(--primary-gold);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .intro p {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: var(--deep-brown);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(62, 39, 35, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.7s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.8s; }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(62, 39, 35, 0.25);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-gold);
+        }
+
+        .gallery-caption {
+            padding: 25px;
+        }
+
+        .gallery-caption h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-brown);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .gallery-caption p {
+            font-size: 1.05rem;
+            color: var(--stone);
+            line-height: 1.7;
+        }
+
+        /* Events Section */
+        .events {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--deep-brown);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-gold), var(--terracotta));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 60px;
+            position: relative;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 1s; }
+        .timeline-item:nth-child(2) { animation-delay: 1.1s; }
+        .timeline-item:nth-child(3) { animation-delay: 1.2s; }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 50%;
+            padding-right: 50px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            margin-right: 0;
+            padding-left: 50px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.1);
+            position: relative;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: var(--terracotta);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            color: var(--deep-brown);
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            font-size: 1.1rem;
+            color: var(--stone);
+            line-height: 1.8;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-gold);
+            border: 4px solid white;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--primary-gold);
+            z-index: 2;
+        }
+
+        /* Heritage Section */
+        .heritage {
+            background: linear-gradient(135deg, rgba(44, 74, 47, 0.05), rgba(193, 101, 74, 0.05));
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 60px 0;
+            border: 3px solid var(--primary-gold);
+            animation: fadeInUp 1s ease-out 1.3s both;
+        }
+
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .heritage-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(62, 39, 35, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .heritage-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .heritage-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--terracotta);
+            margin-bottom: 10px;
+        }
+
+        .heritage-item p {
+            color: var(--stone);
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 3px solid var(--primary-gold);
+            background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.1));
+        }
+
+        footer p {
+            color: var(--stone);
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro {
+                padding: 30px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                padding-left: 30px;
+                padding-right: 20px;
+                text-align: left;
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kerajaan Kediri</h1>
+        <p class="subtitle">Kejayaan Hindu-Buddha di Jawa Timur</p>
+        <span class="period">1042 - 1222 M</span>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <div class="gallery-item">
+                <img src="image/kerajaan_kediri.jpg" alt="kerajaan Kediri" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Kerajaan Kediri</h3>
+                    <p>   Kerajaan Kediri adalah salah satu kerajaan Hindu-Buddha terbesar di Jawa Timur yang berpusat di Daha 
+                (sekarang Kediri). Didirikan setelah Raja Airlangga membagi Kerajaan Kahuripan menjadi dua bagian, 
+                Kediri mencapai puncak kejayaannya di bawah pemerintahan Raja Jayabaya (1135-1159 M). Kerajaan ini 
+                terkenal dengan perkembangan sastra Jawa Kuno yang pesat, perekonomian berbasis perdagangan dan 
+                pertanian yang makmur, serta pengaruhnya yang meluas hingga seluruh Jawa dan sebagian Sumatera.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <div class="gallery-item">
+                <img src="image/candi.jpg" alt="Candi Penataran" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Candi Penataran</h3>
+                    <p>Kompleks candi terbesar di Jawa Timur yang terletak di Blitar. Pembangunannya dimulai pada masa Kediri dan berlanjut hingga era Majapahit, menjadi bukti kejayaan arsitektur Hindu-Buddha.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/kediri.jpg" alt="Prasasti Kediri" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Prasasti Kediri</h3>
+                    <p>Prasasti bersejarah yang mengungkap pembagian Kerajaan Kahuripan oleh Raja Airlangga menjadi Jenggala dan Panjalu (Kediri) untuk mencegah konflik antara dua putranya.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/raja jayabaya.jpg" alt="Raja Jayabaya" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Raja Jayabaya</h3>
+                    <p>Raja terbesar Kediri (1135-1159 M) yang membawa kerajaan ke puncak kejayaan. Terkenal dengan ramalan-ramalannya yang legendaris dan masih populer hingga kini.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/kakawin.jpg" alt="Kakawin Bharatayudha" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Kakawin Bharatayudha</h3>
+                    <p>Karya sastra Jawa Kuno terbesar yang ditulis oleh Mpu Sedah dan Mpu Panuluh. Merupakan simbol zaman keemasan kesusastraan masa Kerajaan Kediri.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/candi gurah.jpg" alt="Candi Gurah" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Candi Gurah</h3>
+                    <p>Candi bersejarah yang terletak di Kecamatan Gurah, Kediri. Ditemukan pada tahun 1957 dengan struktur batu bata yang masih dapat dilihat hingga sekarang.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/arca.jpg" alt="Arca Dwarapala" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Arca Dwarapala</h3>
+                    <p>Patung penjaga gerbang candi yang menjadi salah satu peninggalan artistik Kerajaan Kediri. Menggambarkan kekuatan dan perlindungan spiritual dalam tradisi Hindu-Buddha.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/pratasti.jpg" alt="Prasasti Kuno" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Prasasti Kuno</h3>
+                    <p>Prasasti dengan tulisan Jawa Kuno yang menjadi sumber sejarah penting untuk memahami kehidupan dan pemerintahan Kerajaan Kediri.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image/kerjaan.jpg" alt="Kompleks Kerajaan" class="gallery-image">
+                <div class="gallery-caption">
+                    <h3>Kompleks Kerajaan Kediri</h3>
+                    <p>Situs bersejarah yang menggambarkan kemegahan arsitektur dan peradaban Kerajaan Kediri pada masa kejayaannya di Jawa Timur.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="events">
+            <h2 class="section-title">Peristiwa Penting</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">1042 M</span>
+                        <h3>Pembagian Kerajaan Kahuripan</h3>
+                        <p>
+                            Raja Airlangga membagi Kerajaan Kahuripan menjadi dua bagian: Jenggala untuk Mapanji Garasakan 
+                            dan Panjalu (Kediri) untuk Sri Samarawijaya. Pembagian ini dilakukan untuk mencegah perang saudara 
+                            antara kedua putranya, dengan bantuan Mpu Bharada.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">1130-an M</span>
+                        <h3>Perang Saudara Jenggala vs Panjalu</h3>
+                        <p>
+                            Meskipun dibagi untuk menghindari konflik, kedua kerajaan tetap bersengketa. Kerajaan Jenggala 
+                            akhirnya kalah dari Panjalu di bawah pemerintahan Raja Jayabaya. Jenggala harus tunduk dan 
+                            mengakui kekuasaan Kediri, menjadikan umur Kerajaan Jenggala hanya sekitar 90 tahun.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">1222 M</span>
+                        <h3>Perang Ganter - Keruntuhan Kediri</h3>
+                        <p>
+                            Pertempuran antara Ken Arok dan Raja Kertajaya di daerah Ganter (Malang). Ken Arok berhasil 
+                            mengalahkan pasukan Kediri dan mengakhiri kekuasaan Wangsa Isyana setelah tiga abad berkuasa. 
+                            Perang ini menandai runtuhnya Kerajaan Kediri dan dimulainya era Kerajaan Singasari.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="heritage">
+            <h2 class="section-title">Warisan & Peninggalan</h2>
+            <div class="heritage-grid">
+                <div class="heritage-item">
+                    <h4>📜 Sastra Jawa Kuno</h4>
+                    <p>Kakawin Bharatayudha, Arjuna Wiwaha, dan Hariwangsa menjadi puncak kesusastraan klasik Jawa.</p>
+                </div>
+                <div class="heritage-item">
+                    <h4>🏛️ Arsitektur Candi</h4>
+                    <p>Candi Penataran, Gurah, Tondowongso, dan Mirigambar yang tersebar di Jawa Timur.</p>
+                </div>
+                <div class="heritage-item">
+                    <h4>📖 Prasasti Bersejarah</h4>
+                    <p>Prasasti Wurare, Padlegan, Panumbangan, dan Ngantang sebagai bukti dokumentasi sejarah.</p>
+                </div>
+                <div class="heritage-item">
+                    <h4>💰 Perekonomian Makmur</h4>
+                    <p>Sistem perdagangan emas, perak, kayu cendana, dan pertanian beras yang berkembang pesat.</p>
+                </div>
+                <div class="heritage-item">
+                    <h4>🔮 Ramalan Jayabaya</h4>
+                    <p>Prediksi legendaris yang masih dipercaya dan dipelajari hingga masa kini.</p>
+                </div>
+                <div class="heritage-item">
+                    <h4>🗿 Seni Pahat</h4>
+                    <p>Arca Dwarapala dan berbagai relief yang menunjukkan tingginya keterampilan seniman Kediri.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Kerajaan Kediri (1042-1222 M) - Warisan Kejayaan Hindu-Buddha Nusantara</p>
+        <p style="margin-top: 10px; font-size: 0.95rem; font-style: italic;">
+            Dari Daha hingga ke seluruh Jawa, jejak Kediri tetap abadi dalam sejarah Indonesia
+        </p>
+        <p> EVA MARNIS EMAWATI GULTOM</p>
+    </footer>
+</body>
+</html>
